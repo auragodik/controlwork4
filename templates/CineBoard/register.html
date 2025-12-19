@@ -1,0 +1,13 @@
+{% extends 'CineBoard/base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<h1>Register</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Register</button>
+</form>
+<a href="{% url 'login' %}">Already have an account? Login here.</a>
+{% endblock %}

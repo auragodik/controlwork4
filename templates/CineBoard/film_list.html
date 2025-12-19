@@ -1,0 +1,41 @@
+{% extends 'CineBoard/base.html' %}
+
+{% block title %}Films List{% endblock %}
+
+{% block content %}
+<h1>Films List</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Genre</th>
+            <th>Release Date</th>
+            <th>Rating</th>
+            <th>Author</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for film in object_list %}
+        <tr>
+            <td>{{ film.title }}</td>
+            <td>{{ film.genre }}</td>
+            <td>{{ film.release_date }}</td>
+            <td>{{ film.rating }}</td>
+            <td>{{ film.author.username }}</td>
+            <td>
+                {% if film.author == user %}
+                    <a href="{% url 'film_edit' film.pk %}" class="btn btn-primary btn-sm">Edit</a>
+                    <a href="{% url 'film_delete' film.pk %}" class="btn btn-danger btn-sm">Delete</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">No films found.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="{% url 'film_add' %}" class="btn btn-success">Add New Film</a>
+{% endblock %}
